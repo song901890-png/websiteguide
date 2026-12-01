@@ -67,7 +67,7 @@ export function normalizeInternalLink(
   };
 }
 
-export const INITIAL_BLOG_POSTS: BlogPost[] = [
+const ALL_BLOG_POSTS: BlogPost[]  = [
   {
     id: 'blog-1',
     slug: 'fake-shopping-mall-verification-5-steps',
@@ -359,5 +359,13 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
 
       href: '/category/search/'
     }
+
+    /**
+ * 예약 발행: date가 오늘(한국 시간) 이후인 글은 빌드에서 제외합니다.
+ * 미리 써 둔 글에 미래 날짜를 넣어 두면, 그 날짜 이후 첫 빌드부터 자동으로 공개됩니다.
+ */
+const TODAY_KST = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+export const INITIAL_BLOG_POSTS: BlogPost[] = ALL_BLOG_POSTS.filter((post) => post.date <= TODAY_KST);
   }
 ];
