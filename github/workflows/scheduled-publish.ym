@@ -1,0 +1,28 @@
+# 예약 발행용 정기 재빌드
+# 월·수·금 오전 9시(한국 시간)에 빈 커밋 대신 타임스탬프 파일을 갱신해 push합니다.
+# push가 생기면 Cloudflare가 자동으로 다시 빌드하고, 그날 날짜가 된 예약 글이 공개됩니다.
+name: Scheduled publish
+
+on:
+  schedule:
+    # UTC 00:07 = 한국 시간 09:07 (정각은 GitHub 대기열이 몰려 지연되기 쉬워 7분으로 설정)
+    - cron: '7 0 * * 1,3,5'
+  workflow_dispatch: # Actions 탭에서 수동 실행도 가능
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update build timestamp and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .last-scheduled-build
+          git add .last-scheduled-build
+          git commit -m "chore: scheduled rebuild for scheduled posts"
+          git push
