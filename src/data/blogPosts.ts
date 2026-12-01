@@ -31,8 +31,6 @@ export interface BlogPost {
     anchorLabel?: string;
     href?: string;
   };
-
-
 }
 
 export interface NormalizedInternalLink {
@@ -70,8 +68,7 @@ export function normalizeInternalLink(
 }
 
 const ALL_BLOG_POSTS: BlogPost[] = [
-
-{
+  {
     id: 'blog-19',
     slug: 'family-impersonation-messenger-deepvoice-phishing',
     date: '2026-12-28',
@@ -743,7 +740,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
       url: '/category/public/'
     }
   },
-    {
+  {
     id: 'blog-7',
     slug: 'fake-customer-center-official-contact-guide',
     date: '2026-12-01',
@@ -806,8 +803,7 @@ const ALL_BLOG_POSTS: BlogPost[] = [
       url: '/category/finance/'
     }
   },
-
- {
+  {
     id: 'blog-6',
     slug: 'ai-tools-official-sites-safe-use-guide',
     date: '2026-11-01',
@@ -870,8 +866,6 @@ const ALL_BLOG_POSTS: BlogPost[] = [
       url: '/category/ai-tools/'
     }
   },
-
-  
   {
     id: 'blog-1',
     slug: 'fake-shopping-mall-verification-5-steps',
@@ -1165,3 +1159,12 @@ const ALL_BLOG_POSTS: BlogPost[] = [
     }
   }
 ];
+
+/**
+ * 예약 발행: date가 오늘(한국 시간) 이후인 글은 빌드에서 제외합니다.
+ * 미리 써 둔 글에 미래 날짜를 넣어 두면, 그 날짜 이후 첫 빌드부터 자동으로 공개됩니다.
+ * 새 글은 위의 `const ALL_BLOG_POSTS: BlogPost[] = [` 바로 다음 줄에 추가하세요.
+ */
+const TODAY_KST = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+export const INITIAL_BLOG_POSTS: BlogPost[] = ALL_BLOG_POSTS.filter((post) => post.date <= TODAY_KST);
