@@ -19,6 +19,14 @@ import {
 } from '../data/iotGuide';
 
 import { SITE_URL as SITE } from '../data/siteConfig';
+import { publishedLinks } from '../data/internalLinks';
+
+// IoT와 직접 이어지는 실전 칼럼 (공개된 글만 표시)
+const iotPracticalLinks = publishedLinks([
+  { url: '/blog/home-camera-hacking-prevention-settings/', label: '홈캠·베이비캠 해킹 막는 7가지 설정', desc: '스마트홈 카메라를 설치한 직후 바꿔야 할 비밀번호·펌웨어·원격 접속 설정' },
+  { url: '/blog/public-wifi-safe-use-checklist/', label: '공용 와이파이 안전하게 쓰는 6가지 체크리스트', desc: '카페·공항 Wi-Fi에서 가짜 핫스팟을 피하고 기기를 보호하는 방법' },
+  { url: '/blog/dns-connection-error-cloudflare-doh-setup-guide/', label: '접속 불가·지연 시 DNS·DoH 설정 가이드', desc: '공유기와 기기의 DNS를 바꿔 접속 문제와 DNS 변조 위험을 줄이는 방법' },
+]);
 const canonicalURL = `${SITE}/${IOT_META.slug}/`;
 
 const toc = [
@@ -234,6 +242,10 @@ const pClass = 'text-xs sm:text-sm text-slate-700 leading-7';
             </table>
           </div>
           <p class="text-[11px] text-slate-500">※ 전송 거리·대역폭은 환경(장애물, 안테나, 주파수 규제)에 따라 크게 달라지는 대략적 범위입니다.</p>
+          <p class={pClass}>
+            집이나 카페에서 가장 흔히 쓰는 연결 방식은 Wi-Fi입니다. 여러 사람이 함께 쓰는 네트워크를 안전하게 이용하는 방법은
+            <a href="/blog/public-wifi-safe-use-checklist/" class="text-indigo-700 font-bold underline hover:text-indigo-900">공용 와이파이 안전 체크리스트</a>에 정리했습니다.
+          </p>
         </section>
 
         <section id="iot-protocols" aria-labelledby="h-iot-protocols" class="space-y-4 scroll-mt-20">
@@ -289,6 +301,19 @@ const pClass = 'text-xs sm:text-sm text-slate-700 leading-7';
             <a href="/address-verification/" class="text-indigo-700 font-bold underline hover:text-indigo-900">안전 접속 가이드</a>와
             <a href="/selection-criteria/" class="text-indigo-700 font-bold underline hover:text-indigo-900">사이트 선정 기준</a>에서 참고하실 수 있습니다.
           </p>
+          {iotPracticalLinks.length > 0 && (
+            <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-2.5">
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">🏠 집에서 바로 적용하는 IoT 보안 실전 가이드</h3>
+              <ul class="space-y-2">
+                {iotPracticalLinks.map((l) => (
+                  <li class="text-[11px] sm:text-xs text-slate-700 leading-relaxed">
+                    <a href={l.url} class="text-indigo-700 font-bold underline hover:text-indigo-900">{l.label}</a>
+                    <span class="text-slate-500"> — {l.desc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
 
         <section id="iot-use-cases" aria-labelledby="h-iot-use-cases" class="space-y-4 scroll-mt-20">
@@ -356,7 +381,7 @@ const pClass = 'text-xs sm:text-sm text-slate-700 leading-7';
           <a href="/blog/dns-connection-error-cloudflare-doh-setup-guide/" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition-colors">🌐 DNS·DoH 보안 설정 가이드 →</a>
           <a href="/category/ai-tools/" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-colors">🤖 AI 도구 디렉터리</a>
           <a href="/blog/" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-colors">📚 디지털 안전 칼럼</a>
-          <a href="/" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-colors">🏠 웹사이트가이드 홈</a>
+          <a href="/" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition-colors">🏠 분야별 공식 사이트 주소모음</a>
         </div>
       </footer>
     </article>

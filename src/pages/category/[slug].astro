@@ -5,6 +5,7 @@ import FaqSection from '../../components/FaqSection.astro';
 import { CATEGORIES, SITES_DATA } from '../../data/sitesData';
 import { INITIAL_BLOG_POSTS } from '../../data/blogPosts';
 import { DIRECTORY_UPDATED } from '../../data/siteConfig';
+import { getCategoryPosts, RELATED_CATEGORIES } from '../../data/internalLinks';
 
 export function getStaticPaths() {
   return CATEGORIES.filter((c) => c.id !== 'all').map((cat) => ({
@@ -16,9 +17,12 @@ export function getStaticPaths() {
 const { category } = Astro.props;
 const allCategories = CATEGORIES.filter((c) => c.id !== 'all');
 const categorySites = SITES_DATA.filter((s) => s.category === category.id);
-const relatedPosts = INITIAL_BLOG_POSTS.filter(
-  (p) => p.targetCategorySlug === category.slug || p.targetCategoryId === category.id
-);
+// 이 분야를 다루는 공개 칼럼 4편 (분야를 겨냥한 글 + 분야 주제어가 많이 나오는 글)
+const relatedPosts = getCategoryPosts(category.id, 4);
+// 함께 보면 좋은 관련 분야
+const relatedCategories = (RELATED_CATEGORIES[category.id] || [])
+  .map((id) => allCategories.find((c) => c.id === id))
+  .filter(Boolean) as typeof allCategories;
 const canonicalURL = `https://www.websiteguide.io/category/${category.slug}/`;
 const pageTitle = `${category.name} 주소모음 — 공식 사이트 ${categorySites.length}곳·이용 조건 비교 | 웹사이트가이드`;
 const pageDesc = `${category.name} 분야 대표 공식 웹사이트 ${categorySites.length}곳의 주소와 운영 주체, 가입·본인인증 조건, 비용 정보를 한눈에 비교하고 공식 사이트로 바로 이동하세요.`;
@@ -196,7 +200,7 @@ const categorySchema = {
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {(relatedPosts.length > 0 ? relatedPosts : INITIAL_BLOG_POSTS.slice(0, 2)).map((post) => (
+        {relatedPosts.map((post) => (
           <a
             href={`/blog/${post.slug}/`}
             class="block p-4 rounded-2xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-indigo-400 transition-all space-y-1.5"
@@ -209,6 +213,35 @@ const categorySchema = {
             <p class="text-[11px] text-slate-300 leading-relaxed">{post.summary}</p>
           </a>
         ))}
+      </div>
+    </section>
+
+    <section aria-label="관련 분야와 안전 접속 안내" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-2xs grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="space-y-3">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🔗 함께 많이 찾는 분야</h2>
+        <ul class="space-y-2 text-xs sm:text-sm">
+          {relatedCategories.map((cat) => (
+            <li>
+              <a href={`/category/${cat.slug}/`} class="text-indigo-700 font-bold underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900">
+                {cat.icon} {cat.name} 주소모음
+              </a>
+              <span class="text-slate-500"> — 공식 사이트 {cat.count}곳</span>
+            </li>
+          ))}
+          <li>
+            <a href="/" class="text-indigo-700 font-bold underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900">🌐 12개 분야 전체 링크모음</a>
+            <span class="text-slate-500"> — 공식 사이트 360곳</span>
+          </li>
+        </ul>
+      </div>
+      <div class="space-y-3">
+        <h2 class="text-sm sm:text-base font-extrabold text-slate-900">🛡️ 접속 전에 확인하세요</h2>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          {category.name} 사이트는 이름이 비슷한 사칭 사이트가 검색 광고나 문자로 퍼지기 쉽습니다. 주소창의 도메인이 위 목록의 공식 주소와 같은지 확인하는 방법은
+          <a href="/address-verification/" class="text-indigo-700 font-bold underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900">공식 사이트 주소 확인 방법</a>에,
+          이 목록에 어떤 기준으로 사이트를 넣는지는
+          <a href="/selection-criteria/" class="text-indigo-700 font-bold underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900">사이트 선정 기준</a>에 정리했습니다.
+        </p>
       </div>
     </section>
   </main>

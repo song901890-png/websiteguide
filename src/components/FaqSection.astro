@@ -3,12 +3,20 @@
 import { FAQ_ITEMS, CATEGORIES } from '../data/sitesData';
 import { INITIAL_BLOG_POSTS } from '../data/blogPosts';
 import { CONTACT_EMAIL, TELEGRAM_URL, TELEGRAM_HANDLE } from '../data/siteConfig';
+import { publishedLinks } from '../data/internalLinks';
+
+// 푸터에는 최신 칼럼 5편만 (전체 목록은 /blog/)
+const FOOTER_POST_COUNT = 5;
+const footerPosts = INITIAL_BLOG_POSTS.slice(0, FOOTER_POST_COUNT);
 
 interface Props {
   hideFaq?: boolean;
 }
 
 const { hideFaq = false } = Astro.props;
+const currentPath = Astro.url.pathname;
+const faqLinks = (links?: { label: string; url: string }[]) =>
+  publishedLinks(links || []).filter((l) => l.url !== currentPath);
 ---
 {!hideFaq && (
   <section id="section-faq" aria-labelledby="heading-faq" class="py-12 bg-slate-100 border-t border-slate-200 px-4 sm:px-6 lg:px-8">
@@ -41,7 +49,18 @@ const { hideFaq = false } = Astro.props;
                 idx === 0 ? '' : 'hidden'
               }`}
             >
-              {item.answer}
+              <p>{item.answer}</p>
+              {faqLinks(item.links).length > 0 && (
+                <p class="mt-2 text-[11px] sm:text-xs text-slate-500">
+                  관련 안내:{' '}
+                  {faqLinks(item.links).map((l, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <a href={l.url} class="text-indigo-700 font-semibold underline decoration-indigo-300 underline-offset-2 hover:text-indigo-900">{l.label}</a>
+                    </>
+                  ))}
+                </p>
+              )}
             </div>
           </div>
         ))}
@@ -84,11 +103,14 @@ const { hideFaq = false } = Astro.props;
     <div class="space-y-2 md:col-span-3">
       <h3 class="text-white font-bold">디지털 안전 칼럼</h3>
       <ul class="space-y-1.5 text-[11px] text-slate-400">
-        {INITIAL_BLOG_POSTS.map((post) => (
+        {footerPosts.map((post) => (
           <li class="truncate">
             • <a href={`/blog/${post.slug}/`} class="hover:text-white transition-colors">{post.title}</a>
           </li>
         ))}
+        <li class="pt-1">
+          <a href="/blog/" class="text-slate-200 font-bold hover:text-white transition-colors">📚 칼럼 전체 보기 ({INITIAL_BLOG_POSTS.length}편) →</a>
+        </li>
       </ul>
     </div>
 
