@@ -2,6 +2,7 @@
 // 개념 비교표 · 사이트 선정 기준 · 최신 칼럼 (모두 정적 HTML로 출력되어 검색엔진이 그대로 읽습니다)
 import { INITIAL_BLOG_POSTS } from '../data/blogPosts';
 import { SITE_NAME } from '../data/siteConfig';
+import { isLinkable } from '../data/internalLinks';
 
 interface Props {
   maxBlogCards?: number;
@@ -12,6 +13,10 @@ const { maxBlogCards = 3 } = Astro.props;
 const latestPosts = [...INITIAL_BLOG_POSTS]
   .sort((a, b) => String(b.date).localeCompare(String(a.date)))
   .slice(0, maxBlogCards);
+
+// 공개된 뒤에만 링크가 나타납니다
+const latestAddressPost = '/blog/latest-address-notice-scam-warning/';
+const safeCollectionPost = '/blog/safe-address-link-collection-site-check/';
 
 const criteria = [
   { step: '1', title: '운영 주체 확인', body: '정부·공공기관, 금융회사, 상장사, 널리 알려진 글로벌 서비스처럼 운영 주체가 공개된 공식 서비스만 등재합니다.' },
@@ -73,6 +78,33 @@ const criteria = [
           </tr>
         </tbody>
       </table>
+    </div>
+  </div>
+
+  <div class="space-y-4">
+    <div class="border-b border-slate-200 pb-4">
+      <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Guide</span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">사이트모음에서 최신주소를 확인하는 방법</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">분야별 사이트모음 이용법</h3>
+        <p class="mt-2">
+          이름을 아는 사이트는 위 검색창에 이름이나 초성을 입력하면 바로 찾을 수 있습니다. 어떤 사이트가 있는지 모를 때는 분야를 먼저 고른 뒤 운영 주체와 비용, 가입 조건을 비교해 보세요.
+          {isLinkable(safeCollectionPost) && (
+            <>{' '}믿을 만한 곳을 고르는 기준은 <a href={safeCollectionPost} class="text-indigo-700 font-bold underline">안전한 주소모음·링크모음 구별법</a>에 정리했습니다.</>
+          )}
+        </p>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">최신주소가 맞는지 확인하려면</h3>
+        <p class="mt-2">
+          공식 사이트는 주소를 자주 바꾸지 않습니다. 문자나 단체방에서 받은 '최신주소' 링크는 누르지 말고, 공식 앱이나 공지사항에 적힌 주소와 비교하세요. 자세한 순서는 <a href="/address-verification/" class="text-indigo-700 font-bold underline">공식 사이트 주소 확인 방법</a>에서 볼 수 있습니다.
+          {isLinkable(latestAddressPost) && (
+            <>{' '}<a href={latestAddressPost} class="text-indigo-700 font-bold underline">최신주소 안내를 믿으면 안 되는 이유</a>도 함께 읽어 보세요.</>
+          )}
+        </p>
+      </div>
     </div>
   </div>
 
