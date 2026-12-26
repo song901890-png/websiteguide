@@ -13,3 +13,7 @@
 /Internet-of-Things/ /internet-of-things/ 301
 /iot /internet-of-things/ 301
 /iot/ /internet-of-things/ 301
+
+# 메인 버튼 이동 (robots.txt에서 /go/ 크롤링 차단)
+/go/jusoyo/ https://www.baro12.com/ 302
+/go/jusoyo https://www.baro12.com/ 302
